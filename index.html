@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Parallel Commons</title>
+    <style>
+        /* Base Styles & Dark Mode Theme */
+        :root {
+            --bg-color: #0d1117;
+            --text-main: #e6edf3;
+            --text-muted: #8b949e;
+            --accent-glow: #e2b340;
+            --accent-hover: #d2a02b;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: var(--accent-glow);
+            text-shadow: 0 0 20px rgba(226, 179, 64, 0.4);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-glow);
+            color: #000;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            box-shadow: 0 0 20px rgba(226, 179, 64, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* 1. Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            max-width: 900px;
+            margin: 0 auto 24px auto;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* 2. The Problem: Myth vs Reality */
+        .problem-section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .problem-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .problem-header h2 {
+            font-size: 2rem;
+        }
+
+        .grid-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .column-myth, .column-reality {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .column-reality {
+            border-color: var(--accent-glow);
+            box-shadow: inset 0 0 20px rgba(226, 179, 64, 0.05);
+        }
+
+        .comparison-row {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comparison-row:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        /* 3. The Solution: Three Pillars */
+        .solution-section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .solution-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(226, 179, 64, 0.5);
+        }
+
+        .card h3 {
+            color: var(--accent-glow);
+            font-size: 1.5rem;
+            margin-top: 0;
+        }
+
+        /* 4. The Manifest */
+        .manifest-section {
+            padding: 100px 0;
+            background-color: #090c10;
+            text-align: center;
+        }
+
+        .manifest-text {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.5rem;
+            line-height: 1.8;
+            font-style: italic;
+            color: var(--text-main);
+        }
+
+        /* 5. Footer / CTA */
+        footer {
+            padding: 80px 0;
+            text-align: center;
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer h2 {
+            margin-bottom: 30px;
+        }
+
+        .email-form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .email-form input {
+            flex: 1;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        .email-form input:focus {
+            outline: none;
+            border-color: var(--accent-glow);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .grid-split {
+                grid-template-columns: 1fr;
+            }
+            .email-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <h1>What if money isn't a tool to give you access? <br><span class="highlight">What if it's a wall to keep you out?</span></h1>
+            <p>The current economy doesn’t measure what we need—it measures what we can afford. It’s time to exit the rule-maker's trap and rebuild the natural human state: mutual aid.</p>
+            <a href="#join" class="btn">Start a Parallel Commons</a>
+        </div>
+    </header>
+
+    <!-- 2. The Problem -->
+    <section class="problem-section">
+        <div class="container">
+            <div class="problem-header">
+                <h2>The market does not recognize human need.<br><span class="highlight">It only recognizes the ability to pay.</span></h2>
+            </div>
+            
+            <div class="grid-split">
+                <div class="column-myth">
+                    <h3>The Story We’re Taught</h3>
+                    <div class="comparison-row">
+                        <p>Money was invented by neighbors to make trading chickens and cows easier.</p>
+                    </div>
+                    <div class="comparison-row">
+                        <p>The market naturally and efficiently distributes resources to where they are needed most.</p>
+                    </div>
+                    <div class="comparison-row">
+                        <p>Poverty is an individual failure of effort or productivity within a fair system.</p>
+                    </div>
+                </div>
+                
+                <div class="column-reality">
+                    <h3 class="highlight">The Structural Truth</h3>
+                    <div class="comparison-row">
+                        <p><strong>Money was invented by rulers</strong> to compel populations to fund their empires under threat of force.</p>
+                    </div>
+                    <div class="comparison-row">
+                        <p><strong>The price tag is a rationing wall.</strong> It actively decides which humans go without basic necessities.</p>
+                    </div>
+                    <div class="comparison-row">
+                        <p><strong>Poverty is an enforced state.</strong> It is the inevitable result of locking survival behind a token economy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. The Solution -->
+    <section class="solution-section">
+        <div class="container">
+            <div class="solution-header">
+                <h2>How We Starve the Old Logic</h2>
+                <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">We don't need to overthrow the system. We just need to build a safety net underneath it so robust that the old currency loses its power over our survival.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>1. De-commodify Survival</h3>
+                    <p>Sever life from the market. When housing, water, healthcare, and nutrition are treated as absolute human rights rather than commodities, the coercive power of the wage labor market evaporates. By guaranteeing survival, we reclaim our most valuable resource: <strong>time</strong>.</p>
+                </div>
+                <div class="card">
+                    <h3>2. Reclaim the Commons</h3>
+                    <p>Stop buying your autonomy back from corporations. By building community land trusts, tool libraries, collective agriculture, and open-source digital networks, we create shared spaces where things are created for the joy of human benefit, not the extraction of profit.</p>
+                </div>
+                <div class="card">
+                    <h3>3. Equalize Our Value</h3>
+                    <p>Step into <strong>Time Banking</strong>. A system where an hour of a doctor's care, an hour of a plumber's skill, and an hour of a neighbor's companionship are worth exactly the same: <em>one hour of human life force</em>. No hierarchies, no interest rates, no rule-makers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. The Manifest -->
+    <section class="manifest-section">
+        <div class="container">
+            <div class="manifest-text">
+                <p>"Before rulers put their faces on metal tokens and demanded them back under threat of prison, humans looked after each other. If a neighbor’s roof leaked, you fixed it—not for three pieces of silver, but because you knew that a community is only as strong as its most vulnerable member.</p>
+                <p><span class="highlight">We are built for mutual aid.</span> The monetary system fractured us, but it doesn't have to define us."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Footer / CTA -->
+    <footer id="join">
+        <div class="container">
+            <h2>Stop participating in your own exclusion. <br><span class="highlight">Start building the parallel infrastructure.</span></h2>
+            <form class="email-form" onsubmit="event.preventDefault(); alert('This is a structural blueprint. Form submission would connect to your mailing list provider here!');">
+                <input type="email" placeholder="Enter your email to find a mutual aid network near you..." required>
+                <button type="submit" class="btn">Join the Commons</button>
+            </form>
+        </div>
+    </footer>
+
+</body>
+</html>
